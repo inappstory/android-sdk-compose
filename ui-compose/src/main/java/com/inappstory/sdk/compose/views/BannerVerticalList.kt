@@ -45,6 +45,12 @@ fun BannerVerticalList(
             bannerVerticalListController.reloadList = {
                 this.reloadBanners()
             }
+            bannerHideCallback { bannerData, widgetHeight ->
+                bannerVerticalListController.bannerIsHidden(
+                    bannerData,
+                    widgetHeight
+                )
+            }
             loadCallback(object : BannerPlaceLoadCallback() {
                 override fun bannerPlaceLoaded(
                     size: Int,

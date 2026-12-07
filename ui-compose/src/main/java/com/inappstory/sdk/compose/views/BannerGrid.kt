@@ -12,6 +12,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.inappstory.sdk.AppearanceManager
 import com.inappstory.sdk.banners.BannerData
 import com.inappstory.sdk.banners.BannerPlaceLoadCallback
+import com.inappstory.sdk.banners.IBannerHideCallback
 import com.inappstory.sdk.banners.ui.grid.BannerGrid
 import com.inappstory.sdk.banners.ui.list.BannerList
 import com.inappstory.sdk.compose.controllers.BannerVerticalGridController
@@ -42,6 +43,7 @@ fun BannerGrid(
             bannerVerticalGridController.pauseBanners = {
                 this.pauseBanners()
             }
+
             bannerVerticalGridController.resumeBanners = {
                 this.resumeBanners()
             }
@@ -50,6 +52,12 @@ fun BannerGrid(
             }
             bannerVerticalGridController.reloadGrid = {
                 this.reloadBanners()
+            }
+            bannerHideCallback { bannerData, widgetHeight ->
+                bannerVerticalGridController.bannerIsHidden(
+                    bannerData,
+                    widgetHeight
+                )
             }
             loadCallback(object : BannerPlaceLoadCallback() {
                 override fun bannerPlaceLoaded(

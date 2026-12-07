@@ -65,6 +65,12 @@ fun BannerCarousel(
             bannerCarouselController.autoscrollOff = {
                 this.pauseAutoscroll()
             }
+            bannerHideCallback { bannerData, widgetHeight ->
+                bannerCarouselController.bannerIsHidden(
+                    bannerData,
+                    widgetHeight
+                )
+            }
             loadCallback(object : BannerPlaceLoadCallback() {
                 override fun bannerPlaceLoaded(
                     size: Int,

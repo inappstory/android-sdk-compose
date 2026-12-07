@@ -15,6 +15,8 @@ class BannerVerticalListController {
 
     var bannerLoadError: (bannerId: Int, isCurrent: Boolean) -> Unit = { _, _ -> }
 
+    var bannerIsHidden: (bannerData: BannerData?, widgetHeight: Int) -> Unit = { _, _ -> }
+
     internal var loadList: (() -> Unit) = {
 
     }
