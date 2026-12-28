@@ -13,6 +13,8 @@ import com.inappstory.sdk.stories.outercallbacks.common.reader.ShowSlideCallback
 import com.inappstory.sdk.stories.outercallbacks.common.reader.ShowStoryAction
 import com.inappstory.sdk.stories.outercallbacks.common.reader.ShowStoryCallback
 import com.inappstory.sdk.stories.outercallbacks.common.reader.SlideData
+import com.inappstory.sdk.stories.outercallbacks.common.reader.SoundStatus
+import com.inappstory.sdk.stories.outercallbacks.common.reader.SoundUpdateStatusCallback
 import com.inappstory.sdk.stories.outercallbacks.common.reader.StoryData
 import com.inappstory.sdk.stories.outercallbacks.common.reader.StoryWidgetCallback
 
@@ -109,6 +111,28 @@ class IASStories {
                             value: Boolean
                         ) {
                             favoriteStory.invoke(slideData, value)
+                        }
+                    });
+            }
+        })
+    }
+
+    fun onSoundUpdateStatus(
+        soundUpdateStatus: (
+            slideData: SlideData?,
+            newValue: SoundStatus
+        ) -> Unit
+    ) {
+        useCore(object : UseIASCoreCallback() {
+            override fun use(core: IASCore) {
+                core.callbacksAPI().setCallback(
+                    IASCallbackType.SOUND_UPDATE_STATUS,
+                    object : SoundUpdateStatusCallback {
+                        override fun updateStatus(slideData: SlideData?, newStatus: SoundStatus?) {
+                            soundUpdateStatus.invoke(
+                                slideData,
+                                newStatus ?: SoundStatus(true)
+                            )
                         }
                     });
             }
