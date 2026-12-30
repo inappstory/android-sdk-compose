@@ -4,7 +4,7 @@ buildscript {
         ias_kotlin_version = "1.9.0"
         ias_gradle_version = "8.1.2"
         ias_gradle_plugin_version = "1.8.10"
-        ias_inappstory_version = "c3849c58c03564c672e4bd117d33582027882b5f"
+        ias_inappstory_version = "1abebdb164020effc9d9e7aba87c65e476c6ae09"
         ias_fragment_ktx = "1.8.9"
         ias_appcompat = "1.5.0"
         ias_material = "1.6.1"
